@@ -258,8 +258,7 @@ public final class AttestationUtils {
             sBootHashFallback = false;
             sBootHash = hash;
             writePersisted(HBK_FILE, hash);
-            Log.i(TAG, "initBootHash: TEE extraction successful, setting prop");
-            setVbmetaDigestProp(bytesToHex(hash));
+            Log.i(TAG, "initBootHash: TEE extraction successful");
         } else {
             hash = deriveBootHashFromKeybox();
             if (hash != null) {
@@ -269,15 +268,6 @@ public final class AttestationUtils {
             } else {
                 Log.e(TAG, "initBootHash: Failed to extract boot hash from TEE");
             }
-        }
-    }
-
-    private static void setVbmetaDigestProp(String digest) {
-        try {
-            SystemProperties.set("ro.boot.vbmeta.digest", digest);
-            Log.i(TAG, "Set ro.boot.vbmeta.digest property to TEE boot hash");
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to set vbmeta.digest property", e);
         }
     }
 
